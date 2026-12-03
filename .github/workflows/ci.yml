@@ -59,7 +59,7 @@ jobs:
       - name: Esperar a Traefik y probar las URLs
         run: |
           kubectl wait --for=condition=available deployment/traefik -n kube-system --timeout=120s
-          for i in $(seq 1 12); do make test && exit 0; sleep 5; done; exit 1
+          for _ in $(seq 1 12); do make test && exit 0; sleep 5; done; exit 1
 
       - name: Borrar el clúster
         if: always()
