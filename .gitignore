@@ -1,0 +1,17 @@
+# Credenciales reales: solo se sube .env.example
+.env
+.env.*
+!.env.example
+
+# kubeconfig: el que genera k3d lleva credenciales de administrador del clúster
+kubeconfig
+kubeconfig*
+*.kubeconfig
+.kube/
+config.yaml.local
+
+# Ruido del sistema y de editores
+.DS_Store
+*.swp
+.vscode/
+.idea/
