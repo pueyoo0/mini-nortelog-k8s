@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-html
+  labels:
+    app: web
+    part-of: mini-nortelog
+data:
+  index.html: |
+    <!doctype html>
+    <html lang="es">
+    <head>
+      <meta charset="utf-8">
+      <title>NorteLog</title>
+      <style>
+        body { font-family: sans-serif; background: #0f172a; color: #e2e8f0; text-align: center; padding-top: 15vh; }
+        h1 { font-size: 3rem; margin-bottom: 0; }
+        p { color: #94a3b8; }
+      </style>
+    </head>
+    <body>
+      <h1>NorteLog</h1>
+      <p>Logística del norte, ahora sobre Kubernetes</p>
+      <p>Proyecto de Alex Carrascosa Pueyo · 3 de diciembre de 2026</p>
+    </body>
+    </html>
