@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: Validar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: yamllint
+        run: |
+          pip install --quiet yamllint
+          yamllint .
+
+      - name: kubeconform
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz kubeconform
+          kubectl kustomize k8s | ./kubeconform -strict -summary -kubernetes-version 1.31.0 -
+
+      - name: gitleaks
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks detect --source . --redact -v
+
+  desplegar:
+    name: Desplegar en k3d
+    needs: validar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar k3d
+        run: curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | TAG=v5.9.0 bash
+
+      - name: Crear el clúster
+        run: k3d cluster create --config k3d/cluster.yaml
+
+      - name: Crear el Secret desde .env.example
+        run: |
+          cp .env.example .env
+          make secret
+
+      - name: Desplegar
+        run: make deploy
+
+      - name: Esperar a Traefik y probar las URLs
+        run: |
+          kubectl wait --for=condition=available deployment/traefik -n kube-system --timeout=120s
+          for i in $(seq 1 12); do make test && exit 0; sleep 5; done; exit 1
+
+      - name: Borrar el clúster
+        if: always()
+        run: k3d cluster delete mini-nortelog
