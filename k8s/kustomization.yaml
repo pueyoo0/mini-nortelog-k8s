@@ -6,3 +6,5 @@ resources:
   - web/configmap.yaml
   - web/deployment.yaml
   - web/service.yaml
+  - envios/deployment.yaml
+  - envios/service.yaml
