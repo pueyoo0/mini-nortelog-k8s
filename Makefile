@@ -2,6 +2,7 @@ CLUSTER := mini-nortelog
 NS := mini-nortelog
 HOSTS := web envios adminer
 IMAGES := nginx:1.27.3-alpine traefik/whoami:v1.10.3 postgres:16.6-alpine adminer:4.8.1
+PLATFORM ?= linux/amd64
 
 .PHONY: cluster secret deploy test images stop start destroy
 
@@ -25,7 +26,12 @@ test:
 	done
 
 images:
-	@for i in $(IMAGES); do docker pull $$i && k3d image import $$i -c $(CLUSTER) || exit 1; done
+	@for i in $(IMAGES); do \
+	  docker pull --platform $(PLATFORM) $$i || exit 1; \
+	  docker save --platform $(PLATFORM) $$i -o /tmp/mini-nortelog-image.tar || exit 1; \
+	  out=$$(k3d image import /tmp/mini-nortelog-image.tar -c $(CLUSTER) 2>&1); echo "$$out"; \
+	  if echo "$$out" | grep -q ERRO; then echo "ERROR: no se pudo importar $$i"; exit 1; fi; \
+	done; rm -f /tmp/mini-nortelog-image.tar
 
 stop:
 	k3d cluster stop $(CLUSTER)
