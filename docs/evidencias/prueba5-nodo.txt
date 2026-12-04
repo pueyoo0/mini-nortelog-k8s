@@ -1,0 +1,36 @@
+08:45:54  agent-1=Ready  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:46:09  agent-1=Ready  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:46:31  agent-1=Ready  pods_listos=7/7 -> web=000 envios=000 adminer=200
+08:46:47  agent-1=Ready  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:47:08  agent-1=Ready  pods_listos=7/7 -> web=000 envios=000 adminer=200
+08:47:23  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:47:38  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:47:53  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:48:10  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:48:25  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:48:43  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:48:58  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:49:15  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:49:31  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:49:48  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:50:03  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:50:20  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:50:35  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:50:53  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:51:08  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:51:25  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:51:40  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:51:57  agent-1=NotReady  pods_listos=7/7 -> web=200 envios=200 adminer=200
+08:52:12  agent-1=NotReady  pods_listos=5/10 -> web=200 envios=200 adminer=200
+08:52:30  agent-1=NotReady  pods_listos=7/10 -> web=200 envios=200 adminer=200
+08:52:45  agent-1=NotReady  pods_listos=7/10 -> web=200 envios=200 adminer=200
+08:53:02  agent-1=NotReady  pods_listos=7/10 -> web=200 envios=200 adminer=200
+08:53:17  agent-1=NotReady  pods_listos=7/10 -> web=200 envios=200 adminer=200
+08:56:40  agent-1=NotReady  pods_listos=7/10
+08:56:50  agent-1=Ready  pods_listos=7/7
+08:57:00  agent-1=Ready  pods_listos=7/7
+08:57:10  agent-1=Ready  pods_listos=7/7
+08:57:20  agent-1=Ready  pods_listos=7/7
+08:57:30  agent-1=Ready  pods_listos=7/7
+08:57:41  agent-1=Ready  pods_listos=7/7
+08:57:51  agent-1=Ready  pods_listos=7/7
